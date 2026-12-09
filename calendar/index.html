@@ -125,7 +125,7 @@ const vegaSpec={
 "tooltip":[{"field":"date","type":"temporal","title":"Date"},{"field":"dated_contribution","type":"quantitative","title":"Dated contribution"},{"field":"incidents","type":"quantitative","title":"Incident records"},{"field":"zero_contribution_incidents","type":"quantitative","title":"Zero-contribution incidents"}]}},
 {"mark":{"type":"text","align":"left","baseline":"top","dx":3,"dy":2,"font":"Arial","fontSize":9,"color":MUTED},"encoding":{"x":{"field":"weekday_label","type":"ordinal","sort":WEEKDAYS},"y":{"field":"week_index","type":"ordinal","sort":"ascending"},"text":{"field":"day_text"}}},
 {"mark":{"type":"text","align":"center","baseline":"middle","dy":5,"font":"Arial","fontSize":12,"fontWeight":"normal"},"encoding":{"x":{"field":"weekday_label","type":"ordinal","sort":WEEKDAYS},"y":{"field":"week_index","type":"ordinal","sort":"ascending"},"text":{"field":"value_text"},"color":{"condition":{"test":"datum.dated_contribution > "+Math.max(1,Math.round(max*.55)),"value":"#ffffff"},"value":INK}}}
-],"config":{"view":{"stroke":null},"axis":{"grid":false}}};
+],"config":{"view":{"stroke":null},"axis":{"grid":false}}}};
 await vegaEmbed("#vega-calendar",vegaSpec,{actions:false,renderer:"svg"});
 function renderD3(){
 const root=d3.select("#d3-calendar");root.selectAll("*").remove();
