@@ -6,84 +6,38 @@
 <title>The Roll — ukraine@war</title>
 <style>
 :root{color-scheme:light;--ink:#111;--muted:#666;--rule:#d4d4d4;--paper:#fff;--accent:#9f2638;--rose:#c98791;--slate:#71808a;--ochre:#a77935}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Georgia,"Times New Roman",serif}
-main{max-width:920px;margin:0 auto;padding:26px 20px 54px}
-.kicker,.meta,.date-label,.month-total,.legend,.foot{font-family:Arial,Helvetica,sans-serif}
-.kicker{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.kicker a{color:inherit;text-decoration:none}.kicker .at{color:var(--accent)}
-h1{font-size:clamp(34px,7vw,58px);font-weight:400;line-height:1.02;letter-spacing:-.025em;margin:22px 0 12px}
-.dek{font-size:20px;line-height:1.35;max-width:660px;margin:0 0 12px}
-.explain{font-size:14px;color:var(--muted);max-width:670px;margin:0 0 24px}
-.register-summary{margin:25px 0 22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}.summary-cap{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font:10px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.summary-core{display:grid;grid-template-columns:minmax(170px,.85fr) minmax(0,1.5fr);align-items:end;gap:24px;padding:17px 0 19px}.hero-total .eyebrow,.account-title{font:10px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.hero-number{display:block;font:400 clamp(76px,13vw,118px)/.82 Georgia,"Times New Roman",serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums;color:var(--accent);margin:9px 0 8px}.hero-unit{font:14px/1.3 Georgia,"Times New Roman",serif;color:var(--muted)}.scope-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;padding-bottom:3px}.scope-item{border-left:1px solid var(--rule);padding-left:12px}.scope-item .n{display:block;font:400 29px/1 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}.scope-item .l{display:block;margin-top:6px;font:10px/1.35 Arial,Helvetica,sans-serif;color:var(--muted)}.accounting{border-top:1px solid var(--rule);padding:12px 0 13px}.account-title{margin-bottom:11px}.account-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px}.account-item{min-width:0}.account-item .n{display:block;font:400 31px/1 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}.account-item .l{display:block;margin-top:6px;font:11px/1.4 Arial,Helvetica,sans-serif;color:var(--muted);max-width:190px}.account-item .date{display:block;margin-top:4px;font:10px/1.3 Arial,Helvetica,sans-serif;color:var(--muted)}.account-note{border-top:1px solid var(--rule);padding:9px 0 11px;margin:0;font:11px/1.45 Arial,Helvetica,sans-serif;color:var(--muted)}.legend{display:flex;gap:10px 22px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:11px 0 13px;font-size:11px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:7px}.lens-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;font:11px Arial,Helvetica,sans-serif;color:var(--muted)}.lens-control select{font:12px Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:0;padding:5px 24px 5px 7px}.load-status{font:12px/1.5 Arial,Helvetica,sans-serif;color:var(--muted);margin:14px 0}@media(max-width:560px){.summary-core{grid-template-columns:1fr;gap:17px;padding:16px 0}.hero-number{font-size:88px}.scope-line{gap:10px}.scope-item{padding-left:9px}.scope-item .n{font-size:25px}.account-grid{gap:12px 13px}.account-item .n{font-size:27px}.account-item .l{font-size:10px}}
-.key{width:7px;height:7px;display:inline-block;background:var(--accent)}.key.media{background:var(--rose)}.key.official{background:white;border:1px solid var(--accent)}
-.key.noncombatant{background:var(--slate)}.key.excluded{background:#fff;border:1px solid var(--slate)}.key.indeterminate{background:var(--ochre);border:1px solid var(--ochre)}.key.mixed{background:repeating-linear-gradient(135deg,var(--rose) 0 1px,#fff 1px 3px);border:1px solid var(--rose)}.key.unresolved{background:#fff;border:1px dashed var(--ochre)}
-.month{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid var(--ink);padding-top:8px;margin:28px 0 12px}
-.month h2{font-size:19px;font-weight:400;margin:0}.month-total{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:13px 12px}
-.item{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:4px}
-.date-label{height:13px;font-size:10px;line-height:13px;color:var(--muted);white-space:nowrap}.date-label.blank{visibility:hidden}
-.cluster{display:block;padding:1px;margin:0;border:0;border-radius:0;background:none;color:var(--ink);cursor:pointer;outline-offset:3px}
-.cluster svg{display:block;overflow:visible}.cluster:hover{outline:1px solid #888}
-.cluster:focus-visible,.cluster.selected{outline:2px solid var(--accent)}
-.empty-mark{width:22px;height:0;border-top:1px dashed #888;margin:5px 0 0}
-.detail{display:none;border-top:2px solid var(--ink);margin-top:34px;padding:14px 0 4px;scroll-margin-top:12px}
-.detail.open{display:block}.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
-.detail h2{font-size:24px;font-weight:400;line-height:1.15;margin:0 0 4px}
-.detail .sub{font:11px/1.5 Arial,Helvetica,sans-serif;color:var(--muted)}
-.detail .count{font-size:28px;line-height:1.1;margin:12px 0}
-.detail p{max-width:700px;margin:10px 0;font-size:15px}
-.detail h3{font:400 11px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 7px}
-.detail ol{margin:0;padding-left:20px}.detail li{margin:7px 0;font-size:13px}
-.detail a{color:var(--ink);overflow-wrap:anywhere}
-.close{border:1px solid var(--rule);background:white;color:var(--ink);padding:4px 9px;font:12px Arial,Helvetica,sans-serif;cursor:pointer}
-.foot{border-top:1px solid var(--ink);margin-top:36px;padding-top:12px;max-width:760px;font-size:11px;line-height:1.55;color:var(--muted)}
-.foot p{margin:0 0 8px}.foot a{color:var(--ink)}
-.status{font:12px Arial,Helvetica,sans-serif;color:var(--muted);margin:18px 0}
-@media(max-width:560px){main{padding:20px 14px 42px}.dek{font-size:18px}.metrics{gap:16px 22px}.metric .n{font-size:26px}.flow{gap:12px 9px}.month{margin-top:24px}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Georgia,"Times New Roman",serif}main{max-width:920px;margin:0 auto;padding:22px 20px 54px}
+.kicker,.date-label,.month-total,.legend,.foot{font-family:Arial,Helvetica,sans-serif}.kicker{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.kicker a{color:inherit;text-decoration:none}.kicker .at{color:var(--accent)}
+h1{font-size:clamp(36px,7vw,58px);font-weight:400;line-height:1;letter-spacing:-.03em;margin:17px 0 10px}.dek{font-size:clamp(18px,3vw,21px);line-height:1.3;max-width:720px;margin:0 0 5px}.civilian-line{font-size:14px;color:var(--muted);margin:0 0 11px}
+.how-line{font:12px/1.5 Arial,Helvetica,sans-serif;color:var(--muted);margin:0 0 12px}.how-line details{display:inline}.how-line summary{display:inline;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:2px;list-style:none}.how-line summary::-webkit-details-marker{display:none}.how-more{display:block;max-width:680px;margin:8px 0 0;padding:8px 10px;border-left:2px solid var(--rule);font:12px/1.55 Arial,Helvetica,sans-serif;color:var(--muted)}
+.controls{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:9px 0 10px;background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.control-label{font:10px Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.lens-switch{display:flex;align-items:center;gap:0;border:1px solid var(--rule)}.lens-switch button{appearance:none;border:0;border-right:1px solid var(--rule);border-radius:0;background:#fff;color:var(--muted);padding:6px 9px;font:11px/1.2 Arial,Helvetica,sans-serif;cursor:pointer;white-space:nowrap}.lens-switch button:last-child{border-right:0}.lens-switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.legend{display:flex;align-items:center;gap:7px 14px;flex:1;flex-wrap:wrap;font-size:10px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.key{width:7px;height:7px;display:inline-block;background:var(--accent);flex:none}.key.media{background:var(--rose)}.key.official{background:#fff;border:1px solid var(--accent)}.key.noncombatant{background:var(--slate)}.key.excluded{background:#fff;border:1px solid var(--slate)}.key.indeterminate{background:var(--ochre);border:1px solid var(--ochre)}.key.mixed{background:repeating-linear-gradient(135deg,var(--rose) 0 1px,#fff 1px 3px);border:1px solid var(--rose)}.key.unresolved{background:#fff;border:1px dashed var(--ochre)}
+.load-status{font:11px/1.4 Arial,Helvetica,sans-serif;color:var(--muted);margin:10px 0 14px}.month{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid var(--ink);padding-top:8px;margin:25px 0 11px}.month h2{font-size:19px;font-weight:400;margin:0}.month-total{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:13px 12px}.item{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:4px}.date-label{height:13px;font-size:10px;line-height:13px;color:var(--muted);white-space:nowrap}.date-label.blank{visibility:hidden}
+.cluster{display:block;padding:1px;margin:0;border:0;border-radius:0;background:none;color:var(--ink);cursor:pointer;outline-offset:3px}.cluster svg{display:block;overflow:visible}.cluster:hover{outline:1px solid #888}.cluster:focus-visible,.cluster.selected{outline:2px solid var(--accent)}.empty-mark{width:22px;height:0;border-top:1px dashed #888;margin:5px 0 0}
+.accounting{border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:34px;padding:12px 0 10px}.account-title{font:10px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:11px}.account-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px}.account-item{min-width:0}.account-item .n{display:block;font:400 30px/1 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}.account-item .l{display:block;margin-top:5px;font:11px/1.4 Arial,Helvetica,sans-serif;color:var(--muted);max-width:210px}.account-item .date{display:block;margin-top:4px;font:10px/1.3 Arial,Helvetica,sans-serif;color:var(--muted)}.account-note{font:11px/1.45 Arial,Helvetica,sans-serif;color:var(--muted);margin:11px 0 0}
+.detail{display:none;border-top:2px solid var(--ink);margin-top:34px;padding:14px 0 4px;scroll-margin-top:12px}.detail.open{display:block}.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.detail h2{font-size:24px;font-weight:400;line-height:1.15;margin:0 0 4px}.detail .sub{font:11px/1.5 Arial,Helvetica,sans-serif;color:var(--muted)}.detail .count{font-size:28px;line-height:1.1;margin:12px 0}.detail p{max-width:700px;margin:10px 0;font-size:15px}.detail h3{font:400 11px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 7px}.detail ol{margin:0;padding-left:20px}.detail li{margin:7px 0;font-size:13px}.detail a{color:var(--ink);overflow-wrap:anywhere}
+.close{border:1px solid var(--rule);background:#fff;color:var(--ink);padding:4px 9px;font:12px Arial,Helvetica,sans-serif;cursor:pointer}.foot{border-top:1px solid var(--ink);margin-top:36px;padding-top:12px;max-width:760px;font-size:11px;line-height:1.55;color:var(--muted)}.foot p{margin:0 0 8px}.foot a{color:var(--ink)}
+@media(max-width:560px){main{padding:18px 14px 42px}h1{margin:14px 0 8px}.dek{font-size:18px}.civilian-line{margin-bottom:8px}.controls{gap:8px 10px;padding:8px 0}.lens-switch{width:100%}.lens-switch button{flex:1;padding:7px 5px;font-size:10px}.legend{gap:6px 11px}.flow{gap:12px 9px}.month{margin-top:22px}.account-grid{gap:12px 13px}.account-item .n{font-size:27px}.account-item .l{font-size:10px}}
 </style>
 </head>
 <body>
 <main>
-<div class="kicker"><a href="https://abdymok.github.io/">ukraine<span class="at">@</span>war</a> · 64-day register · v1.0.3 review snapshot</div>
+<div class="kicker"><a href="https://abdymok.github.io/">ukraine<span class="at">@</span>war</a> · 64-day register · v1.0.3 · pinned 8 Dec</div>
 <h1>The Roll</h1>
-<p class="dek" id="dek">Loading the register…</p>
-<p class="explain">One mark is one documented death. Marks are counts, not representations of identified people. Each cluster is one incident. Clusters run in date order. Select a cluster to inspect its record and sources.</p>
-<section class="register-summary" aria-label="Register totals and accounting measures">
-<div class="summary-cap"><span>Register scope</span><span>5 October — 7 December 2026</span></div>
-<div class="summary-core">
-<div class="hero-total"><div class="eyebrow">Final documented register toll</div><span class="hero-number" id="death-total">—</span><span class="hero-unit">deaths recorded in the register</span></div>
-<div class="scope-line">
-<div class="scope-item"><span class="n" id="incident-total">—</span><span class="l">incidents</span></div>
-<div class="scope-item"><span class="n" id="civilian-total">—</span><span class="l">classified civilian deaths</span></div>
-<div class="scope-item"><span class="n" id="date-total">—</span><span class="l">calendar days covered</span></div>
-</div>
-</div>
-<div class="accounting">
-<div class="account-title">Separate accounting measures</div>
-<div class="account-grid">
+<p class="dek" id="dek">Loading the register…</p><p class="civilian-line" id="civilian-line"></p>
+<p class="how-line">One mark is one documented death. Tap a cluster for its evidence. <details><summary>How to read this</summary><div class="how-more">Each small square represents one documented death. Marks are counts, not representations of identified people. Each cluster is one incident, arranged by date. A blank date means the register has no incident entry for that day. It does not mean no one was killed.</div></details></p>
+<div class="controls" aria-label="Colour controls and mark key"><span class="control-label">Colour by</span><div class="lens-switch" role="group" aria-label="Colour by"><button type="button" data-lens="evidence" aria-pressed="true">Evidence</button><button type="button" data-lens="scope" aria-pressed="false">Scope</button><button type="button" data-lens="history" aria-pressed="false">Dashboard inclusion</button></div><div class="legend" id="legend" aria-label="Mark key"></div></div>
+<div id="roll-area"><p class="load-status" id="load-status" role="status">Loading register…</p><div id="roll" aria-live="polite"></div></div>
+<section class="accounting" aria-label="Separate accounting measures"><div class="account-title">Reconciliation · separate measures</div><div class="account-grid">
 <div class="account-item"><span class="n">≥518</span><span class="l">Public minimum</span><span class="date">8 December</span></div>
 <div class="account-item"><span class="n">471</span><span class="l">Corrected incident-supported contribution</span><span class="date">7 December</span></div>
-<div class="account-item"><span class="n">46</span><span class="l">Unallocated arithmetic residual</span><span class="date">At the v1.0.3 snapshot</span></div>
-</div>
-</div>
-<p class="account-note">Different measures and dates. They are not additive parts of one total.</p>
-</section>
-<div class="lens-control"><label for="colour-by">Colour by</label><select id="colour-by"><option value="evidence">Evidence class</option><option value="scope">Scope</option><option value="history">Historical dashboard inclusion</option></select></div>
-<div class="legend" id="legend" aria-label="Mark key"></div>
-<p class="load-status" id="load-status" role="status">Loading the pinned JSON snapshot. This page needs an internet connection to retrieve the register data.</p>
-<div id="roll" aria-live="polite"></div>
-<section id="detail" class="detail" aria-live="polite" tabindex="-1">
-<div class="detail-head"><div><div id="detail-date" class="sub"></div><h2 id="detail-place"></h2><div id="detail-location" class="sub"></div></div><button class="close" id="close-detail" type="button">Close</button></div>
-<div class="count" id="detail-count"></div><p id="detail-description"></p><div class="sub" id="detail-classification"></div>
-<h3>Revision history</h3><ol id="detail-revisions"></ol><h3>Sources and support</h3><ol id="detail-sources"></ol><div class="sub" id="detail-id"></div>
-</section>
-<div class="foot">
-<p>The 567 is the final documented toll in the pinned register. It is not the public minimum of at least 518 at the pinned snapshot. The corrected incident-supported contribution is 471. The arithmetic residual is 46 and remains unallocated. These are separate measures, not competing estimates.</p>
-<p>The register includes 489 deaths classified as civilian, 77 in other or mixed non-combatant scope, and one unresolved death. A date with no entry means the register has no incident for that day. It does not mean no one was killed.</p>
-<p>Source: <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09">ukraine@war 90-day register, v1.0.3 review snapshot</a>, generated 9 December 2026. Incident dates run from 5 October to 7 December 2026. This is a working register, not a certified victim registry.</p>
-</div>
+<div class="account-item"><span class="n">46</span><span class="l">Unallocated arithmetic residual</span><span class="date">v1.0.3 snapshot</span></div>
+</div><p class="account-note">These figures refer to different measures and dates. They are not additive.</p></section>
+<section id="detail" class="detail" aria-live="polite" tabindex="-1"><div class="detail-head"><div><div id="detail-date" class="sub"></div><h2 id="detail-place"></h2><div id="detail-location" class="sub"></div></div><button class="close" id="close-detail" type="button">Close</button></div><div class="count" id="detail-count"></div><p id="detail-description"></p><div class="sub" id="detail-classification"></div><h3 id="revision-heading">Revision history</h3><ol id="detail-revisions"></ol><h3>Sources and support</h3><ol id="detail-sources"></ol><div class="sub" id="detail-id"></div></section>
+<div class="foot"><p>A date with no entry means the register has no incident recorded for that day. It does not mean no one was killed.</p><p>Source: <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09">ukraine@war 90-day register, v1.0.3 review snapshot</a>, generated 9 December 2026. This is a working register, not a certified victim registry.</p></div>
 </main>
 <script>
 (function(){
@@ -143,7 +97,7 @@ function renderLegend(){
  if(lens==="evidence")parts=[["both","Official + media"],["media","Media reported"],["official","Official only"]];
  else if(lens==="scope")parts=[["civilian","Civilian"],["noncombatant","Other non-combatant"],["mixed","Mixed non-combatant"],["unresolved","Unresolved"]];
  else parts=[["included","Included"],["excluded","Excluded"],["indeterminate","Indeterminate"]];
- $("legend").innerHTML=parts.map(([k,v])=>'<span><i class="key '+k+'"></i>'+v+'</span>').join("")+'<span><i class="empty-mark"></i>Day with no entry</span>';
+ $("legend").innerHTML=parts.map(([k,v])=>'<span><i class="key '+k+'"></i>'+v+'</span>').join("");
 }
 function render(){
  const start=new Date("2026-10-05T00:00:00Z"),end=new Date("2026-12-07T00:00:00Z"),byDate={};
@@ -170,6 +124,7 @@ function selectIncident(id,button){
  $("detail-description").textContent=x.incident_description||"";
  $("detail-classification").textContent="Scope: "+(SCOPE[x.scope_classification]||x.scope_classification)+" · Evidence: "+(EVIDENCE[x.evidence_classification]||x.evidence_classification)+" · Last verified: "+(x.last_verified_date?dateLong(x.last_verified_date):"not recorded");
  const rev=(x.revision_history||[]).slice().sort((a,b)=>String(a.recorded_at||"").localeCompare(String(b.recorded_at||"")));
+ $("revision-heading").hidden=!rev.length;$("detail-revisions").hidden=!rev.length;
  $("detail-revisions").innerHTML=rev.length?rev.map(r=>{
   const when=r.recorded_at?dateLong(String(r.recorded_at).slice(0,10)):"Undated",old=r.old_value==null?"—":r.old_value;
   return "<li>"+esc(when)+" · "+esc(old)+" → "+esc(r.new_value)+" · "+esc(r.revision_type||"revision")+"<br>"+esc(r.reason||"")+"</li>";
@@ -178,7 +133,8 @@ function selectIncident(id,button){
  $("detail-id").textContent=x.incident_id;$("detail").classList.add("open");lastSelected=button;if(location.hash!=="#"+id)history.replaceState({rollHash:id},"","#"+id);$("detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("close-detail").addEventListener("click",()=>{$("detail").classList.remove("open");document.querySelectorAll(".cluster.selected").forEach(b=>b.classList.remove("selected"));if(location.hash)history.replaceState(null,"",location.pathname+location.search);if(lastSelected){lastSelected.focus({preventScroll:true});lastSelected.scrollIntoView({behavior:"smooth",block:"center"});}});
-$("colour-by").addEventListener("change",e=>{lens=e.target.value;renderLegend();if(incidents.length)render();});
+function setLens(next){lens=next;document.querySelectorAll("[data-lens]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lens===lens)));renderLegend();if(incidents.length)render();}
+document.querySelectorAll("[data-lens]").forEach(b=>b.addEventListener("click",()=>setLens(b.dataset.lens)));
 function openHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const b=[...document.querySelectorAll(".cluster")].find(el=>el.dataset.id===id);if(b)selectIncident(id,b,false);}
 window.addEventListener("hashchange",openHash);
 async function init(){
@@ -189,11 +145,10 @@ async function init(){
   const deaths=incidents.reduce((n,x)=>n+Number(x.documented_deaths||0),0);
   const civilian=incidents.filter(x=>x.scope_classification==="civilian").reduce((n,x)=>n+Number(x.documented_deaths||0),0);
   const dates=[...new Set(incidents.map(x=>x.incident_date))].sort(),first=new Date(dates[0]+"T00:00:00Z"),last=new Date(dates[dates.length-1]+"T00:00:00Z");
-  $("incident-total").textContent=incidents.length.toLocaleString("en-US");$("death-total").textContent=deaths.toLocaleString("en-US");
-  $("civilian-total").textContent=civilian.toLocaleString("en-US");$("date-total").textContent=Math.round((last-first)/86400000+1);
-  $("dek").textContent=deaths.toLocaleString("en-US")+" deaths documented across "+incidents.length+" incidents, "+dateLong(dates[0])+" to "+dateLong(dates[dates.length-1])+".";
-  renderLegend();render();$("load-status").textContent="Register loaded from the pinned v1.0.3 JSON snapshot.";openHash();
- }catch(error){const local=location.protocol==="file:";$("load-status").innerHTML=(local?"This local file cannot retrieve the remote JSON in your browser. Open the published page online to load the register. ":"The pinned register could not be loaded. Check your connection and reload. ")+'<a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09">Open the v1.0.3 source release</a>.';$("roll").innerHTML="";$("incident-total").textContent="—";$("death-total").textContent="—";$("civilian-total").textContent="—";}
+  $("dek").textContent=deaths.toLocaleString("en-US")+" deaths documented in "+incidents.length.toLocaleString("en-US")+" incidents, "+dateLong(dates[0])+" to "+dateLong(dates[dates.length-1])+".";
+  $("civilian-line").textContent="Of these, "+civilian.toLocaleString("en-US")+" are classified as civilian deaths.";
+  renderLegend();render();$("load-status").hidden=true;openHash();
+ }catch(error){$("load-status").innerHTML='Register unavailable. Check your connection or <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09">open the pinned source release</a>.';$("roll").innerHTML="";}
 }
 init();
 })();
