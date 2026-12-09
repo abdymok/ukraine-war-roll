@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>90-day marked calendar — ukraine@war</title>
+<meta name="description" content="A 92-day calendar derived from the ukraine@war v1.0.3 review register.">
+<style>
+:root{color-scheme:light;--ink:#111;--muted:#666;--rule:#d6d6d6;--paper:#fff;--red:#9f2638;--rose:#d9a6ad;--amber:#9b7138;--pale:#f5f2f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Georgia,"Times New Roman",serif}
+main{max-width:1080px;margin:0 auto;padding:24px 22px 56px}
+.kicker,.meta,.legend,.month-head,.weekday,.cell,.accounting,.foot,button{font-family:Arial,Helvetica,sans-serif}
+.kicker{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kicker a,.foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+h1{font-size:clamp(34px,6vw,54px);font-weight:400;line-height:1.02;letter-spacing:-.035em;margin:18px 0 8px}
+.dek{font-size:19px;line-height:1.35;max-width:740px;margin:0 0 8px}
+.meta{font-size:11px;color:var(--muted);margin:0 0 22px}
+.accounting{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:12px 0 13px;margin:22px 0 28px}
+.account-title{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.account-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 18px}
+.account-item .n{display:block;font:400 29px/1 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+.account-item .l{display:block;font-size:10px;line-height:1.4;color:var(--muted);margin-top:6px}
+.account-note{font-size:11px;line-height:1.5;color:var(--muted);margin:12px 0 0;max-width:820px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--ink);padding-top:9px;margin:28px 0 12px}
+.section-head h2{font-size:20px;font-weight:400;margin:0}
+.section-head p{font:10px/1.4 Arial,Helvetica,sans-serif;color:var(--muted);margin:0;text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:10px;color:var(--muted);margin:0 0 14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.swatch{width:10px;height:10px;border:1px solid var(--rule);display:inline-block}
+.swatch.low{background:#f3e7e8}.swatch.high{background:var(--red)}.swatch.zero{border:1px solid var(--amber);border-radius:50%;background:#fff}
+.renderer{min-height:160px}
+.month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.month-panel{min-width:0}
+.month-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:5px;margin-bottom:6px}
+.month-head h3{font:400 15px Georgia,"Times New Roman",serif;margin:0}
+.month-head span{font-size:9px;color:var(--muted)}
+.month-svg{display:block;width:100%;height:auto;overflow:visible}
+#vega-calendar{width:100%;max-width:420px}
+#echarts-calendar .month-panel{height:205px}
+.weekday{font-size:9px;fill:var(--muted);text-anchor:middle}
+.cell-day{font:9px Arial,Helvetica,sans-serif;fill:var(--muted)}
+.cell-value{font:12px Arial,Helvetica,sans-serif;fill:var(--ink);text-anchor:middle}
+.cell-value.light{fill:#fff}
+.renderer-note{font:10px/1.5 Arial,Helvetica,sans-serif;color:var(--muted);margin:9px 0 0}
+.download{font:11px Arial,Helvetica,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.status{font:11px Arial,Helvetica,sans-serif;color:var(--muted);padding:8px 0}
+.foot{border-top:1px solid var(--ink);margin-top:36px;padding-top:12px;font-size:10px;line-height:1.55;color:var(--muted)}
+.foot p{margin:0 0 8px}
+@media(max-width:720px){main{padding:18px 14px 42px}.account-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.account-item:last-child{grid-column:1/-1}.month-grid{grid-template-columns:1fr;gap:16px}.dek{font-size:17px}.section-head{align-items:flex-start;flex-direction:column;gap:3px}.section-head p{text-align:left}#vega-calendar{max-width:100%}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+<main>
+<div class="kicker"><a href="https://abdymok.github.io/">ukraine@war</a> · 90-day register · v1.0.3 review snapshot</div>
+<h1>The marked calendar</h1>
+<p class="dek">Ninety-two days, October–December 2026. Each cell is retained, including days with no incident entry.</p>
+<p class="meta">Corrected dated public-minimum contributions · 1 October–31 December 2026 · generated from the pinned 9 December snapshot</p>
+<section class="accounting" aria-label="Separate accounting measures">
+<div class="account-title">Accounting · distinct measures</div>
+<div class="account-grid">
+<div class="account-item"><span class="n" id="dated-total">471</span><span class="l">Corrected dated contribution</span></div>
+<div class="account-item"><span class="n" id="incident-total">241</span><span class="l">Incident records</span></div>
+<div class="account-item"><span class="n" id="ledger-total">567</span><span class="l">Operational accepted incident deaths</span></div>
+<div class="account-item"><span class="n" id="residual-total">46</span><span class="l">Unallocated arithmetic residual</span></div>
+<div class="account-item"><span class="n" id="uncertain-total">7 + 5</span><span class="l">Historically indeterminate + unreconciled</span></div>
+</div>
+<p class="account-note">The daily calendar represents the 471 corrected dated contributions only. The 46 residual is not allocated to dates or incidents. The 7 indeterminate and 5 unreconciled components are separate historical-inclusion assessments, not additional deaths and not part of the daily series.</p>
+</section>
+<div class="legend" aria-label="Calendar key">
+<span><i class="swatch low"></i>Fewer dated contributions</span>
+<span><i class="swatch high"></i>More dated contributions</span>
+<span><i class="swatch zero"></i>Incident record with zero dated contribution</span>
+<span>Unmarked cell = no incident record in this register</span>
+</div>
+<div class="section-head"><h2>Renderer 1 · Vega-Lite</h2><p>Declarative JSON specification</p></div>
+<div id="vega-calendar" class="renderer"><p class="status">Loading Vega-Lite…</p></div>
+<p class="renderer-note">A layered, faceted calendar generated from the same 92-row daily dataset. Select a cell for its date and accounting details.</p>
+<div class="section-head"><h2>Renderer 2 · D3</h2><p>Custom SVG calendar</p></div>
+<div id="d3-calendar" class="renderer"><p class="status">Loading D3…</p></div>
+<p class="renderer-note">Each date is an individual SVG cell. An outlined circle identifies a recorded incident whose dated contribution is zero.</p>
+<div class="section-head"><h2>Renderer 3 · Apache ECharts</h2><p>Calendar coordinate system</p></div>
+<div id="echarts-calendar" class="month-grid renderer"><p class="status">Loading ECharts…</p></div>
+<p class="renderer-note">ECharts uses its native calendar coordinate system. The downloadable CSV is also prepared for a separate OCHA DataViz Tool experiment.</p>
+<p><a class="download" href="data/calendar-92-days.csv" download>Download the 92-day CSV for OCHA DataViz</a></p>
+<div class="foot">
+<p>Source: <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09">ukraine@war 90-day register, v1.0.3 review snapshot</a>. Derived file: <a href="data/calendar-92-days.json">calendar-92-days.json</a>.</p>
+<p>Daily values sum the per-incident scope-adjusted dated public-minimum contribution by incident date. This is not the complete operational accepted incident contribution. A day without an incident entry means this register contains no incident record for that date. It does not establish that no one was killed.</p>
+</div>
+</main>
+<script>
+(async function(){
+"use strict";
+const RED="#9f2638",AMBER="#9b7138",RULE="#d6d6d6",INK="#111",MUTED="#666";
+const MONTHS=["October","November","December"];
+const WEEKDAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const money=n=>Number(n||0).toLocaleString("en-US");
+function color(n,max){if(!n)return "#fff";const t=Math.max(0,Math.min(1,n/max));const a=[243,231,232],b=[159,38,56];return "rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")+")";}
+function tooltip(d){return d.date+" · "+money(d.dated_contribution)+" dated contribution · "+d.incidents+" incident record"+(d.incidents===1?"":"s")+(d.zero_contribution_incidents?" · "+d.zero_contribution_incidents+" with zero dated contribution":"");}
+try{
+const response=await fetch("data/calendar-92-days.json");
+if(!response.ok)throw new Error("HTTP "+response.status);
+const dataset=await response.json(),days=dataset.days,max=Math.max(...days.map(d=>d.dated_contribution),1);
+document.getElementById("dated-total").textContent=money(dataset.totals.corrected_dated_contribution);
+document.getElementById("incident-total").textContent=money(dataset.totals.incidents);
+document.getElementById("ledger-total").textContent=money(dataset.totals.documented_ledger_deaths);
+document.getElementById("residual-total").textContent=money(dataset.totals.unallocated_arithmetic_residual);
+document.getElementById("uncertain-total").textContent=dataset.totals.historical_indeterminate+" + "+dataset.totals.historical_unreconciled;
+const vegaData=days.map(d=>({...d,day_text:String(d.day_number),value_text:d.dated_contribution?String(d.dated_contribution):(d.has_incident?"○":"")}));
+const vegaSpec={
+"$schema":"https://vega.github.io/schema/vega-lite/v5.json",
+"data":{"values":vegaData},
+"facet":{"row":{"field":"month_label","type":"nominal","sort":MONTHS,"header":{"title":null,"labelFont":"Arial","labelFontSize":15,"labelFontWeight":"normal","labelColor":INK,"labelAngle":0,"labelPadding":7}}},
+"spec":{"width":{"step":42},"height":{"step":28},"layer":[
+{"mark":{"type":"rect","cornerRadius":0,"stroke":RULE,"strokeWidth":1},"encoding":{
+"x":{"field":"weekday_label","type":"ordinal","sort":WEEKDAYS,"axis":{"title":null,"labelAngle":0,"labelFont":"Arial","labelFontSize":9,"labelColor":MUTED,"ticks":false,"domain":false,"labelPadding":5}},
+"y":{"field":"week_index","type":"ordinal","sort":"ascending","axis":null},
+"color":{"field":"dated_contribution","type":"quantitative","scale":{"domain":[0,max],"range":["#ffffff",RED]},"legend":null},
+"stroke":{"condition":{"test":"datum.has_incident && datum.dated_contribution === 0","value":AMBER},"value":RULE},
+"tooltip":[{"field":"date","type":"temporal","title":"Date"},{"field":"dated_contribution","type":"quantitative","title":"Dated contribution"},{"field":"incidents","type":"quantitative","title":"Incident records"},{"field":"zero_contribution_incidents","type":"quantitative","title":"Zero-contribution incidents"}]}},
+{"mark":{"type":"text","align":"left","baseline":"top","dx":3,"dy":2,"font":"Arial","fontSize":9,"color":MUTED},"encoding":{"x":{"field":"weekday_label","type":"ordinal","sort":WEEKDAYS},"y":{"field":"week_index","type":"ordinal","sort":"ascending"},"text":{"field":"day_text"}}},
+{"mark":{"type":"text","align":"center","baseline":"middle","dy":5,"font":"Arial","fontSize":12,"fontWeight":"normal"},"encoding":{"x":{"field":"weekday_label","type":"ordinal","sort":WEEKDAYS},"y":{"field":"week_index","type":"ordinal","sort":"ascending"},"text":{"field":"value_text"},"color":{"condition":{"test":"datum.dated_contribution > "+Math.max(1,Math.round(max*.55)),"value":"#ffffff"},"value":INK}}}
+],"config":{"view":{"stroke":null},"axis":{"grid":false}}};
+await vegaEmbed("#vega-calendar",vegaSpec,{actions:false,renderer:"svg"});
+function renderD3(){
+const root=d3.select("#d3-calendar");root.selectAll("*").remove();
+const groups=MONTHS.map((name,i)=>({name,days:days.filter(d=>d.month===i+10)}));
+const panels=root.append("div").attr("class","month-grid");
+groups.forEach(group=>{
+const panel=panels.append("section").attr("class","month-panel");
+const head=panel.append("div").attr("class","month-head");
+head.append("h3").text(group.name+" 2026");
+head.append("span").text(money(d3.sum(group.days,d=>d.dated_contribution))+" dated contributions");
+const maxWeek=d3.max(group.days,d=>d.week_index)+1;
+const width=294,height=20+maxWeek*31;
+const svg=panel.append("svg").attr("class","month-svg").attr("viewBox","0 0 "+width+" "+height).attr("role","img").attr("aria-label",group.name+" 2026 calendar");
+svg.selectAll(".weekday").data(WEEKDAYS).join("text").attr("class","weekday").attr("x",(d,i)=>i*42+21).attr("y",12).text(d=>d);
+const cells=svg.selectAll(".day").data(group.days).join("g").attr("class","day").attr("transform",d=>"translate("+d.weekday_index*42+","+((d.week_index+1)*31)+")");
+cells.append("title").text(tooltip);
+cells.append("rect").attr("x",1).attr("y",1).attr("width",40).attr("height",29).attr("fill",d=>color(d.dated_contribution,max)).attr("stroke",d=>d.has_incident&&d.dated_contribution===0?AMBER:RULE).attr("stroke-width",1);
+cells.append("text").attr("class","cell-day").attr("x",4).attr("y",10).text(d=>d.day_number);
+cells.append("text").attr("class","cell-value").attr("x",21).attr("y",22).attr("fill",d=>d.dated_contribution>max*.55?"#fff":INK).text(d=>d.dated_contribution?d.dated_contribution:(d.has_incident?"○":""));
+});
+}
+renderD3();
+function renderEcharts(){
+const root=document.getElementById("echarts-calendar");root.innerHTML="";
+const charts=[];
+MONTHS.forEach((name,i)=>{
+const month=i+10,group=days.filter(d=>d.month===month);
+const panel=document.createElement("section");panel.className="month-panel";panel.innerHTML='<div class="month-head"><h3>'+name+' 2026</h3><span>'+money(group.reduce((a,d)=>a+d.dated_contribution,0))+' dated contributions</span></div><div style="height:178px;width:100%"></div>';root.appendChild(panel);
+const chart=echarts.init(panel.querySelector("div[style]"));
+const first=group[0].date,last=group[group.length-1].date;
+const options={
+tooltip:{formatter:p=>{const date=String(p.value[0]),d=group.find(x=>x.date===date);return d?tooltip(d):date;}},
+visualMap:{show:false,min:0,max,calculable:false,inRange:{color:["#ffffff",RED]}},
+calendar:{range:[first,last],orient:"horizontal",cellSize:[30,30],top:26,left:6,right:6,bottom:8,yearLabel:{show:false},monthLabel:{show:false},dayLabel:{firstDay:1,nameMap:WEEKDAYS,margin:5,color:MUTED,fontSize:9},itemStyle:{borderWidth:1,borderColor:RULE},splitLine:{show:false}},
+series:[{type:"heatmap",coordinateSystem:"calendar",data:group.map(d=>({value:[d.date,d.dated_contribution],itemStyle:{borderColor:d.has_incident&&d.dated_contribution===0?AMBER:RULE,borderWidth:1}})),label:{show:true,color:INK,fontSize:9,formatter:p=>{const d=group.find(x=>x.date===String(p.value[0]));return d?(d.day_number+(d.dated_contribution?"\n"+d.dated_contribution:(d.has_incident?"\n○":""))):"";}}}]
+};
+chart.setOption(options);charts.push(chart);
+});
+window.addEventListener("resize",()=>charts.forEach(c=>c.resize()));
+}
+renderEcharts();
+}catch(error){
+document.querySelectorAll(".renderer").forEach(el=>el.innerHTML='<p class="status">Renderer could not load. '+String(error.message||error)+'</p>');
+}
+})();
+</script>
+</body>
+</html>
