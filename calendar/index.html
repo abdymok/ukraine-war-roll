@@ -87,9 +87,9 @@ h1{font-size:clamp(34px,6vw,54px);font-weight:400;line-height:1.02;letter-spacin
 <div class="section-head"><h2>Renderer 3 · Apache ECharts</h2><p>Calendar coordinate system</p></div>
 <div id="echarts-calendar" class="month-grid renderer"><p class="status">Loading ECharts…</p></div>
 <p class="renderer-note">ECharts uses its native calendar coordinate system. The downloadable CSV is also prepared for a separate OCHA DataViz Tool experiment.</p>
-<p><a class="download" href="data/calendar-92-days.csv" download>Download the 92-day CSV for OCHA DataViz</a></p>
+<p><a class="download" href="https://raw.githubusercontent.com/abdymok/ukraine-war-roll/calendar-renderer-test-2026-12-09/calendar/data/calendar-92-days.csv" download>Download the 92-day CSV for OCHA DataViz</a></p>
 <div class="foot">
-<p>Source: <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09">ukraine@war 90-day register, v1.0.3 review snapshot</a>. Derived file: <a href="data/calendar-92-days.json">calendar-92-days.json</a>.</p>
+<p>Source: <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09">ukraine@war 90-day register, v1.0.3 review snapshot</a>. Derived file: <a href="https://github.com/abdymok/ukraine-war-roll/blob/calendar-renderer-test-2026-12-09/calendar/data/calendar-92-days.json">calendar-92-days.json</a>.</p>
 <p>Daily values sum the per-incident scope-adjusted dated public-minimum contribution by incident date. This is not the complete operational accepted incident contribution. A day without an incident entry means this register contains no incident record for that date. It does not establish that no one was killed.</p>
 </div>
 </main>
@@ -103,7 +103,7 @@ const money=n=>Number(n||0).toLocaleString("en-US");
 function color(n,max){if(!n)return "#fff";const t=Math.max(0,Math.min(1,n/max));const a=[243,231,232],b=[159,38,56];return "rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")+")";}
 function tooltip(d){return d.date+" · "+money(d.dated_contribution)+" dated contribution · "+d.incidents+" incident record"+(d.incidents===1?"":"s")+(d.zero_contribution_incidents?" · "+d.zero_contribution_incidents+" with zero dated contribution":"");}
 try{
-const response=await fetch("data/calendar-92-days.json");
+const response=await fetch("https://raw.githubusercontent.com/abdymok/ukraine-war-roll/calendar-renderer-test-2026-12-09/calendar/data/calendar-92-days.json");
 if(!response.ok)throw new Error("HTTP "+response.status);
 const dataset=await response.json(),days=dataset.days,max=Math.max(...days.map(d=>d.dated_contribution),1);
 document.getElementById("dated-total").textContent=money(dataset.totals.corrected_dated_contribution);
