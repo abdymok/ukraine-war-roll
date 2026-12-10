@@ -1,6 +1,6 @@
 # The Roll
 
-A mobile-first visual companion to the ukraine@war 90-day register.
+The canonical home for The Roll, a mobile-first visual companion to the ukraine@war 90-day register. The older `the-roll.html` copy on the `the-ladder` preview branch is retained as a duplicate prototype, not as a publication target.
 
 The page presents the incident chronology as clusters of marks. Each mark represents one documented death; each cluster represents one incident. Select a cluster to inspect its record, revision history and source links.
 
